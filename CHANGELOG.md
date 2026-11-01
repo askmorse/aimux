@@ -58,6 +58,22 @@ Rust implementations that construct `StreamResponseInfo` can set its new
 `body` field to `None` when they only supply headers. Trace fingerprints and
 recording capture have access to the full request body.
 
+### Changed
+
+- Amazon Bedrock's chat, image, embedding and reranking models parse their
+  provider options with `parse_provider_options` against the upstream
+  schemas (`amazonBedrockLanguageModelChatOptions`,
+  `amazonBedrockImageModelOptionsSchema`,
+  `amazonBedrockEmbeddingModelOptionsSchema`,
+  `amazonBedrockRerankingModelOptionsSchema`), reading `amazonBedrock` and,
+  when it is absent, the legacy `bedrock` key, as upstream does. A value
+  outside a schema fails with `Invalid argument for parameter
+  providerOptions: invalid amazonBedrock provider options` (`invalid bedrock
+  provider options` for the legacy key) and the serde error as its cause,
+  instead of `Invalid Bedrock <key>` or a bare `invalid amazonBedrock
+  provider options` that also named the legacy key wrongly. The requests
+  are unchanged (RFC-0046 R1).
+
 ## [0.7.0] - 2026-11-24
 
 **Breaking release** (pre-1.0 SemVer). The Rust API surface changes in a few
