@@ -58,6 +58,16 @@ Rust implementations that construct `StreamResponseInfo` can set its new
 `body` field to `None` when they only supply headers. Trace fingerprints and
 recording capture have access to the full request body.
 
+### Changed
+
+- Open Responses parses `providerOptions.<name>` with `parse_provider_options`
+  against `openResponsesLanguageModelOptions`: a `reasoningEffort` that is not
+  a string or a `reasoningSummary` other than `concise`, `detailed` or `auto`
+  fails with `Invalid argument for parameter providerOptions: invalid <name>
+  provider options` and the serde error as its cause, and nothing is sent.
+  Such values used to be dropped. `null` still reads as absent, and the
+  requests for valid options are unchanged (RFC-0046 R1).
+
 ## [0.7.0] - 2026-11-24
 
 **Breaking release** (pre-1.0 SemVer). The Rust API surface changes in a few
